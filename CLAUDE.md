@@ -129,6 +129,35 @@ Dev server runs on: http://localhost:5173/
 - `prd-tool-complete-spec.md` - Full product specification
 - `vite.config.js` - Includes Tailwind v4 Vite plugin
 
+## CRITICAL RULE: When User Requests a Tool
+
+**When the user asks you to use a specific tool or MCP server:**
+
+❌ **NEVER** suggest alternative approaches
+❌ **NEVER** give up and ask the user to do it manually
+❌ **NEVER** say "you can do X instead"
+❌ **NEVER** substitute a different tool
+
+✅ **ALWAYS** attempt to make the requested tool work
+✅ **ALWAYS** troubleshoot and fix issues with the tool
+✅ **ALWAYS** explain the problem if you encounter errors
+✅ **ALWAYS** let the user decide the next step
+
+**If a tool fails:**
+1. Explain what went wrong
+2. Show what you tried
+3. Propose solutions to fix it
+4. Ask the user how to proceed
+5. Wait for the user's decision
+
+**Example of WRONG behavior:**
+- User: "Use Playwright to check the site"
+- Claude: "Playwright isn't working, just open your browser and look at http://localhost:5173"
+
+**Example of CORRECT behavior:**
+- User: "Use Playwright to check the site"
+- Claude: "I'm getting this error with Playwright: [error]. I can try: (1) reinstalling Playwright browsers, (2) checking the MCP configuration, (3) using a different browser type. Which would you like me to try?"
+
 ## Common Pitfalls to Avoid
 
 ❌ **Don't** use Tailwind with PostCSS (v4 uses Vite plugin)
@@ -136,9 +165,11 @@ Dev server runs on: http://localhost:5173/
 ❌ **Don't** guess at library APIs (use Context7)
 ❌ **Don't** create new files when editing existing ones works
 ❌ **Don't** batch todo completions (mark complete immediately)
+❌ **Don't** give up on tools the user asks for
 
 ✅ **Do** check `bd ready` at start of every session
 ✅ **Do** use Context7 before using unfamiliar libraries
 ✅ **Do** update Beads issue status when starting/finishing work
 ✅ **Do** check dev server output regularly
 ✅ **Do** use TodoWrite for multi-step tasks
+✅ **Do** persist until tools work or user decides otherwise
