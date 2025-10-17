@@ -80,6 +80,48 @@ npm run build
 
 The built files will be in the `dist/` directory.
 
+## Deployment
+
+### Deploy to Railway
+
+[![Deploy on Railway](https://railway.app/button.svg)](https://railway.app/new/template)
+
+**Steps:**
+
+1. **Push to GitHub** (if not already done):
+   ```bash
+   git remote add origin <your-repo-url>
+   git push -u origin main
+   ```
+
+2. **Create a new Railway project:**
+   - Go to [railway.app](https://railway.app)
+   - Click "New Project"
+   - Select "Deploy from GitHub repo"
+   - Choose your repository
+
+3. **Add environment variable:**
+   - In Railway dashboard, go to your service
+   - Click "Variables" tab
+   - Add: `VITE_ANTHROPIC_API_KEY` = `your-api-key-here`
+
+4. **Deploy:**
+   - Railway will automatically build and deploy
+   - Your app will be live at `https://your-app.up.railway.app`
+
+**Railway will automatically:**
+- Run `npm install`
+- Run `npm run build` to build the frontend
+- Run `npm start` to start the production server
+- Serve both frontend and backend on the same domain
+
+### Other Deployment Options
+
+- **Vercel**: Not recommended (backend needs Node.js server)
+- **Render**: Similar to Railway, use "Build Command: `npm run build`" and "Start Command: `npm start`"
+- **Fly.io**: Requires Dockerfile
+- **Heroku**: Use Procfile: `web: npm start`
+
 ## License
 
 MIT
