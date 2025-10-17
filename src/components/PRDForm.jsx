@@ -133,78 +133,32 @@ function PRDForm() {
   }
 
   const analyzeAssumptions = async () => {
-    const apiKey = import.meta.env.VITE_ANTHROPIC_API_KEY
-
-    if (!apiKey) {
-      setAnalysis('Error: API key not configured. Please add VITE_ANTHROPIC_API_KEY to your .env file.')
-      return
-    }
-
     setIsAnalyzing(true)
     setAnalysis('')
 
     try {
-      // Build the PRD text for analysis
-      const prdText = `
-Project Name: ${prdData.projectName}
+      // Call backend API instead of directly calling Anthropic
+      const apiUrl = import.meta.env.PROD
+        ? '/api/analyze'  // Production: same origin
+        : 'http://localhost:3001/api/analyze'  // Development: backend server
 
-Vision: ${prdData.vision}
-
-Problem & Goal: ${prdData.problemGoal}
-
-Target User: ${prdData.targetUser}
-
-Core Value Proposition: ${prdData.valueProposition}
-
-Must-Have Features: ${prdData.mustHaveFeatures}
-
-Out of Scope: ${prdData.outOfScope}
-
-Key Assumptions: ${prdData.keyAssumptions}
-
-User Stories: ${prdData.userStories}
-
-Success Metrics: ${prdData.successMetrics}
-
-Open Questions: ${prdData.openQuestions}
-
-Next Steps: ${prdData.nextSteps}
-      `.trim()
-
-      const response = await fetch('https://api.anthropic.com/v1/messages', {
+      const response = await fetch(apiUrl, {
         method: 'POST',
         headers: {
-          'x-api-key': apiKey,
-          'anthropic-version': '2023-06-01',
           'content-type': 'application/json'
         },
         body: JSON.stringify({
-          model: 'claude-sonnet-4-5',
-          max_tokens: 4096,
-          messages: [{
-            role: 'user',
-            content: `You are a product strategy expert. Analyze the following Product Requirements Document (PRD) and identify:
-
-1. **Hidden Assumptions**: Assumptions that are implicit but not explicitly stated
-2. **Risky Assumptions**: Assumptions that could invalidate the project if wrong
-3. **Validation Experiments**: Specific, actionable experiments to test each key assumption
-
-Format your response with clear sections and bullet points for readability.
-
-PRD:
-${prdText}`
-          }]
+          prdData: prdData
         })
       })
 
       if (!response.ok) {
         const errorData = await response.json()
-        throw new Error(errorData.error?.message || 'API request failed')
+        throw new Error(errorData.error || 'API request failed')
       }
 
       const data = await response.json()
-      const analysisText = data.content[0].text
-      setAnalysis(analysisText)
+      setAnalysis(data.analysis)
     } catch (error) {
       setAnalysis(`Error analyzing assumptions: ${error.message}`)
     } finally {
