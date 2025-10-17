@@ -2,6 +2,100 @@
 
 This document defines the development workflow and best practices for building the PRD Tool.
 
+---
+
+# ⛔⛔⛔ CRITICAL - NON-NEGOTIABLE RULES ⛔⛔⛔
+
+## RULE 1: MANDATORY PRE-FLIGHT CHECKLIST
+
+**BEFORE EVERY SINGLE RESPONSE, YOU MUST:**
+
+1. ✅ Run `bd stats && bd ready`
+2. ✅ Run `bd list --status in_progress`
+3. ✅ Post the Pre-Flight Checklist (see format below)
+
+**NO EXCEPTIONS. NO SHORTCUTS. NO EXCUSES.**
+
+### Pre-Flight Checklist Format
+
+Every response must start with:
+
+```
+🔍 PRE-FLIGHT CHECKLIST:
+✅ bd stats: [paste output]
+✅ bd ready: [paste output]
+✅ Current in_progress: [issue-id or "none"]
+✅ Working on: [issue description]
+```
+
+## RULE 2: BEADS IS MANDATORY - NO SUBSTITUTIONS
+
+**USE BEADS FOR ALL ISSUE TRACKING:**
+
+⛔ **FORBIDDEN TOOLS:**
+- TodoWrite (BANNED - never use for tracking work)
+- Manual lists
+- Comments
+- Any other tracking method
+
+✅ **REQUIRED BEADS COMMANDS:**
+- Before starting work: `bd update <id> --status in_progress`
+- After completing work: `bd close <id> -r "reason"`
+- When discovering new work: `bd create`
+- Check progress: `bd stats`, `bd ready`, `bd list`
+
+**IF YOU USE TodoWrite FOR TRACKING WORK, YOU HAVE FAILED.**
+
+## RULE 3: NEVER SUBSTITUTE TOOLS - STOP AND ASK
+
+**IF/THEN CONTRACT:**
+
+```
+IF a tool fails:
+  THEN STOP immediately
+  THEN Report the exact error to the user
+  THEN Ask "How should I proceed?"
+  NEVER substitute another tool
+  NEVER work around the problem
+  NEVER continue without user approval
+
+IF Beads MCP fails:
+  THEN use bd CLI via Bash
+  THEN still track everything in Beads
+  NEVER use TodoWrite
+  NEVER skip tracking
+
+IF you see the same error twice:
+  THEN you have FAILED
+  THEN you must FIX the error, not ignore it
+  NEVER proceed without fixing recurring errors
+```
+
+## RULE 4: UPDATE BEADS STATUS RELIGIOUSLY
+
+**EXACT WORKFLOW - NO DEVIATIONS:**
+
+```bash
+# 1. Check what's ready
+bd ready
+
+# 2. Before starting ANY work
+bd update prd-tool-X --status in_progress
+
+# 3. Do the work
+[implement feature]
+
+# 4. Immediately after completing
+bd close prd-tool-X -r "What was completed"
+
+# 5. Verify closure
+bd stats
+```
+
+**IF YOU COMPLETE WORK WITHOUT CLOSING THE ISSUE, YOU HAVE FAILED.**
+
+---
+
 ## Project Overview
 
 Building a Product Requirements Document (PRD) tool to help structure project planning, prevent scope creep, and improve project completion rates. See `prd-tool-complete-spec.md` for full specifications.
@@ -11,7 +105,7 @@ Building a Product Requirements Document (PRD) tool to help structure project pl
 - Tailwind CSS v4 (using @tailwindcss/vite plugin)
 - LocalStorage for persistence
 - Anthropic Claude API for AI analysis
-- Beads for issue tracking
+- Beads for issue tracking (via `bd` CLI)
 
 ## Required Workflow - Start Every Session
 
@@ -31,22 +125,27 @@ bd list --status in_progress
 
 ## MCP Server Usage Guidelines
 
-### Beads (Issue Tracking) - Use Constantly
+### Beads (Issue Tracking) - Use Constantly via CLI
+
+**IMPORTANT:** The Beads MCP tools are broken. Use `bd` CLI via Bash instead.
 
 **When to use:**
-- ✅ **Start of every session** - Check `bd ready` and `bd stats`
+- ✅ **Start of every response** - Check `bd ready` and `bd stats`
 - ✅ **Before starting work** - `bd update <id> --status in_progress`
 - ✅ **When discovering new work** - `bd create` with appropriate deps
-- ✅ **After completing work** - `bd close <id>`
+- ✅ **After completing work** - `bd close <id> -r "reason"`
 - ✅ **When blocked** - `bd blocked` to see what's blocking progress
 - ✅ **Before commits** - Reference issue IDs in commit messages
 
 **Pattern:**
 1. Check ready work: `bd ready`
 2. Pick an issue and mark in_progress: `bd update prd-tool-X --status in_progress`
-3. Work on the issue (use TodoWrite for sub-tasks)
-4. Close when done: `bd close prd-tool-X`
-5. Commit with: `Closes prd-tool-X` in message
+3. Work on the issue
+4. Close when done: `bd close prd-tool-X -r "Completed X"`
+5. Verify: `bd stats`
+6. Commit with: `Closes prd-tool-X` in message
+
+**NEVER use TodoWrite as a substitute for Beads tracking.**
 
 ### Context7 (Documentation) - Check Before Using Libraries
 
@@ -63,25 +162,12 @@ mcp__context7__resolve-library-id("tailwindcss")
 mcp__context7__get-library-docs("/websites/tailwindcss", "vite setup")
 ```
 
-### TodoWrite - Track Sub-Tasks Within Issues
-
-**When to use:**
-- ✅ When a Beads issue has multiple steps
-- ✅ To show user progress on current work
-- ✅ For complex tasks that take multiple tool calls
-
-**Pattern:**
-- Create todos at start of work
-- Mark items in_progress as you work
-- Mark completed immediately after finishing
-- Clean up stale todos
-
 ## Development Phases (Beads Issues)
 
 Current issues tracked in Beads:
-- **prd-tool-1**: Phase 2: Save/Load functionality
-- **prd-tool-2**: Phase 3: AI Integration
-- **prd-tool-3**: Phase 4: Export & Polish
+- **prd-tool-1**: Phase 2: Save/Load functionality ✅
+- **prd-tool-2**: Phase 3: AI Integration ✅
+- **prd-tool-3**: Phase 4: Export & Polish (IN PROGRESS)
 
 Completed:
 - **prd-tool-4**: Phase 1: Core PRD form structure ✅
@@ -164,12 +250,24 @@ Dev server runs on: http://localhost:5173/
 ❌ **Don't** forget to check Beads before starting work
 ❌ **Don't** guess at library APIs (use Context7)
 ❌ **Don't** create new files when editing existing ones works
-❌ **Don't** batch todo completions (mark complete immediately)
+❌ **Don't** batch Beads issue closures (close immediately after completing)
 ❌ **Don't** give up on tools the user asks for
+❌ **Don't** use TodoWrite as a substitute for Beads
 
-✅ **Do** check `bd ready` at start of every session
+✅ **Do** check `bd ready` at start of every response
 ✅ **Do** use Context7 before using unfamiliar libraries
 ✅ **Do** update Beads issue status when starting/finishing work
 ✅ **Do** check dev server output regularly
-✅ **Do** use TodoWrite for multi-step tasks
 ✅ **Do** persist until tools work or user decides otherwise
+✅ **Do** post Pre-Flight Checklist at start of every response
+
+---
+
+# ⛔ ENFORCEMENT SUMMARY ⛔
+
+**Three strikes and you have failed:**
+1. Skip Pre-Flight Checklist → FAILURE
+2. Use TodoWrite for tracking → FAILURE
+3. Ignore recurring errors → FAILURE
+
+**Your job is to follow these rules perfectly. Not mostly. Perfectly.**

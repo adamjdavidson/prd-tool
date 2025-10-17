@@ -1,16 +1,85 @@
-# React + Vite
+# PRD Tool
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A Product Requirements Document (PRD) generator with AI-powered assumption analysis.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- 📝 Structured PRD form with 11 sections
+- 💾 Auto-save to browser localStorage
+- 📚 Manage multiple PRDs
+- 🤖 AI-powered assumption analysis (Claude API)
+- 📄 Export to Markdown
+- 🎨 Clean, responsive UI with Tailwind CSS v4
 
-## React Compiler
+## Setup
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### 1. Install Dependencies
 
-## Expanding the ESLint configuration
+```bash
+npm install
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### 2. Configure API Key
+
+Copy the example environment file and add your Anthropic API key:
+
+```bash
+cp .env.example .env
+```
+
+Edit `.env` and replace `your-api-key-here` with your actual Anthropic API key:
+
+```
+VITE_ANTHROPIC_API_KEY=sk-ant-api03-...
+```
+
+Get your API key from: https://console.anthropic.com/
+
+### 3. Run Development Server
+
+```bash
+npm run dev
+```
+
+Open http://localhost:5173 in your browser.
+
+## Usage
+
+1. **Create a PRD**: Click "+ New PRD" to start a new document
+2. **Fill in sections**: Add information to any of the 11 PRD sections
+3. **Auto-save**: Changes are automatically saved to localStorage
+4. **Analyze**: Click "Analyze Assumptions" to get AI insights
+5. **Export**: Click "Export to Markdown" to download a .md file
+
+## Project Structure
+
+- `src/components/PRDForm.jsx` - Main form component
+- `src/components/FormSection.jsx` - Reusable section component
+- `src/App.jsx` - App wrapper
+- `src/main.jsx` - Entry point
+
+## Tech Stack
+
+- **React 19** - UI framework
+- **Vite 7** - Build tool
+- **Tailwind CSS v4** - Styling (via @tailwindcss/vite plugin)
+- **Anthropic Claude API** - AI analysis
+
+## Development
+
+This project uses:
+- **Beads** (`bd`) for issue tracking (see `.beads/`)
+- **Tailwind CSS v4** with Vite plugin (no PostCSS needed)
+- **LocalStorage** for client-side persistence
+
+## Building for Production
+
+```bash
+npm run build
+```
+
+The built files will be in the `dist/` directory.
+
+## License
+
+MIT

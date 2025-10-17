@@ -15,6 +15,10 @@ dist-ssr
 # Beads database files
 .beads/*.db*
 
+# Environment variables
+.env
+.env.local
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

@@ -19,12 +19,10 @@ function PRDForm() {
   const [currentPrdId, setCurrentPrdId] = useState(null)
   const [savedPrds, setSavedPrds] = useState([])
   const [saveStatus, setSaveStatus] = useState('saved') // 'saved', 'saving', 'unsaved'
-  const [apiKey, setApiKey] = useState('')
   const [analysis, setAnalysis] = useState('')
   const [isAnalyzing, setIsAnalyzing] = useState(false)
-  const [showApiKeyInput, setShowApiKeyInput] = useState(false)
 
-  // Load saved PRDs list and API key on mount
+  // Load saved PRDs list on mount
   useEffect(() => {
     const loadPrds = () => {
       const prdsJson = localStorage.getItem('prd-tool-prds')
@@ -41,15 +39,7 @@ function PRDForm() {
       }
     }
 
-    const loadApiKey = () => {
-      const savedKey = localStorage.getItem('prd-tool-api-key')
-      if (savedKey) {
-        setApiKey(savedKey)
-      }
-    }
-
     loadPrds()
-    loadApiKey()
   }, [])
 
   // Auto-save effect
@@ -142,14 +132,11 @@ function PRDForm() {
     setSaveStatus('saved')
   }
 
-  const saveApiKey = (key) => {
-    setApiKey(key)
-    localStorage.setItem('prd-tool-api-key', key)
-  }
-
   const analyzeAssumptions = async () => {
+    const apiKey = import.meta.env.VITE_ANTHROPIC_API_KEY
+
     if (!apiKey) {
-      setShowApiKeyInput(true)
+      setAnalysis('Error: API key not configured. Please add VITE_ANTHROPIC_API_KEY to your .env file.')
       return
     }
 
@@ -323,50 +310,6 @@ ${prdText}`
           </button>
         </div>
       </div>
-
-      {/* API Key Configuration */}
-      {(showApiKeyInput || !apiKey) && (
-        <div className="bg-amber-50 rounded-lg shadow-md p-6 border border-amber-200">
-          <h3 className="text-lg font-semibold text-slate-900 mb-2">Configure Claude API Key</h3>
-          <p className="text-sm text-slate-700 mb-4">
-            Enter your Anthropic API key to enable AI-powered assumption analysis.
-          </p>
-          <div className="flex gap-2">
-            <input
-              type="password"
-              value={apiKey}
-              onChange={(e) => setApiKey(e.target.value)}
-              placeholder="sk-ant-..."
-              className="flex-1 px-4 py-2 border border-amber-300 rounded-md focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition-all"
-            />
-            <button
-              onClick={() => {
-                saveApiKey(apiKey)
-                setShowApiKeyInput(false)
-              }}
-              className="px-6 py-2 bg-amber-600 text-white font-semibold rounded-lg shadow-md hover:bg-amber-700 focus:outline-none focus:ring-2 focus:ring-amber-500 transition-all"
-            >
-              Save Key
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* Show API Key Status when configured */}
-      {apiKey && !showApiKeyInput && (
-        <div className="bg-green-50 rounded-lg shadow-sm p-4 border border-green-200 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-            <span className="text-sm text-green-800 font-medium">API Key Configured</span>
-          </div>
-          <button
-            onClick={() => setShowApiKeyInput(true)}
-            className="text-sm text-green-700 hover:text-green-900 font-medium underline"
-          >
-            Update Key
-          </button>
-        </div>
-      )}
 
       {/* Project Name - Special section */}
       <div className="bg-white rounded-lg shadow-md p-6 border-l-4 border-indigo-500">
