@@ -352,6 +352,22 @@ ${prdText}`
         </div>
       )}
 
+      {/* Show API Key Status when configured */}
+      {apiKey && !showApiKeyInput && (
+        <div className="bg-green-50 rounded-lg shadow-sm p-4 border border-green-200 flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+            <span className="text-sm text-green-800 font-medium">API Key Configured</span>
+          </div>
+          <button
+            onClick={() => setShowApiKeyInput(true)}
+            className="text-sm text-green-700 hover:text-green-900 font-medium underline"
+          >
+            Update Key
+          </button>
+        </div>
+      )}
+
       {/* Project Name - Special section */}
       <div className="bg-white rounded-lg shadow-md p-6 border-l-4 border-indigo-500">
         <label className="block text-sm font-semibold text-slate-700 mb-2">
